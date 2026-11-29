@@ -25,6 +25,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnLuu2105.setOnClickListener {
             save2105()
         }
+        binding.btnXoa2105.setOnClickListener {
+            clear2105()
+        }
     }
 
     private fun validate2105(): Boolean {
@@ -155,5 +158,25 @@ class MainActivity : AppCompatActivity() {
             "Lưu đơn hàng thành công",
             Toast.LENGTH_SHORT
         ).show()
+    }
+    private fun clear2105() {
+
+        binding.edtTen2105.text.clear()
+
+        binding.edtSoLuong2105.text.clear()
+
+        binding.edtDonGia2105.text.clear()
+
+        binding.chkThanhVien2105.isChecked = false
+
+        binding.edtTen2105.error = null
+
+        binding.edtSoLuong2105.error = null
+
+        binding.edtDonGia2105.error = null
+
+        binding.tvKetQua2105.text = ""
+
+        binding.edtTen2105.requestFocus()
     }
 }
