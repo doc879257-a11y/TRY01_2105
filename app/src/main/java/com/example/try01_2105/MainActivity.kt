@@ -18,6 +18,9 @@ class MainActivity : AppCompatActivity() {
         if (validate2105()) {
             binding.tvKetQua2105.text = "Dữ liệu hợp lệ"
         }
+        binding.btnTinh2105.setOnClickListener {
+            calculate2105()
+        }
     }
 
     private fun validate2105(): Boolean {
@@ -58,6 +61,42 @@ class MainActivity : AppCompatActivity() {
         }
 
         return hopLe
+    }
+
+    private fun calculate2105() {
+
+        if (!validate2105()) {
+            return
+        }
+
+        val ten = binding.edtTen2105.text.toString().trim()
+
+        val soLuong = binding.edtSoLuong2105.text
+            .toString().trim().toInt()
+
+        val donGia = binding.edtDonGia2105.text
+            .toString().trim().toLong()
+
+        val laThanhVien = binding.chkThanhVien2105.isChecked
+
+        val thanhTien = soLuong * donGia
+
+        val giamGia = if (laThanhVien) {
+            thanhTien * 10 / 100
+        } else {
+            0L
+        }
+
+        val thanhToan = thanhTien - giamGia
+
+        binding.tvKetQua2105.text = """
+        Sản phẩm: $ten
+        Số lượng: $soLuong
+        Đơn giá: $donGia đ
+        Thành tiền: $thanhTien đ
+        Giảm giá: $giamGia đ
+        Thanh toán: $thanhToan đ
+    """.trimIndent()
     }
 
 }
