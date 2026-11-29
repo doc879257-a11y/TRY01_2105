@@ -1,5 +1,5 @@
 package com.example.try01_2105
-
+import android.widget.Toast
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.PersistableBundle
@@ -11,6 +11,7 @@ import com.example.try01_2105.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private val danhSach = mutableListOf<Order2105>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -20,6 +21,9 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnTinh2105.setOnClickListener {
             calculate2105()
+        }
+        binding.btnLuu2105.setOnClickListener {
+            save2105()
         }
     }
 
@@ -65,8 +69,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun calculate2105() {
 
+        val order = createOrder2105() ?: return
+
+        showResult2105(order)
+    }
+
+    private fun createOrder2105(): Order2105? {
+
         if (!validate2105()) {
-            return
+            return null
         }
 
         val ten = binding.edtTen2105.text.toString().trim()
@@ -89,14 +100,60 @@ class MainActivity : AppCompatActivity() {
 
         val thanhToan = thanhTien - giamGia
 
+        return Order2105(
+            ten,
+            soLuong,
+            donGia,
+            laThanhVien,
+            thanhTien,
+            giamGia,
+            thanhToan
+        )
+    }
+    private fun showResult2105(order: Order2105) {
+
         binding.tvKetQua2105.text = """
-        Sản phẩm: $ten
-        Số lượng: $soLuong
-        Đơn giá: $donGia đ
-        Thành tiền: $thanhTien đ
-        Giảm giá: $giamGia đ
-        Thanh toán: $thanhToan đ
+        Sản phẩm: ${order.tenSanPham}
+        Số lượng: ${order.soLuong}
+        Đơn giá: ${order.donGia} đ
+        Thành tiền: ${order.thanhTien} đ
+        Giảm giá: ${order.giamGia} đ
+        Thanh toán: ${order.thanhToan} đ
     """.trimIndent()
     }
+    private fun showList2105() {
 
+        val noiDung = StringBuilder()
+
+        noiDung.append("Tổng số đơn: ${danhSach.size}\n\n")
+
+        danhSach.forEachIndexed { index, order ->
+
+            noiDung.append("${index + 1}. ${order.tenSanPham}\n")
+
+            noiDung.append("Số lượng: ${order.soLuong}\n")
+
+            noiDung.append("Thanh toán: ${order.thanhToan} đ\n")
+
+            noiDung.append("--------------------\n")
+        }
+
+        binding.tvDanhSach2105.text = noiDung.toString()
+    }
+    private fun save2105() {
+
+        val order = createOrder2105() ?: return
+
+        danhSach.add(order)
+
+        showResult2105(order)
+
+        showList2105()
+
+        Toast.makeText(
+            this,
+            "Lưu đơn hàng thành công",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
 }
