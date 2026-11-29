@@ -15,6 +15,49 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (validate2105()) {
+            binding.tvKetQua2105.text = "Dữ liệu hợp lệ"
+        }
+    }
+
+    private fun validate2105(): Boolean {
+
+        val ten = binding.edtTen2105.text.toString().trim()
+
+        val soLuong = binding.edtSoLuong2105.text
+            .toString().trim().toIntOrNull()
+
+        val donGia = binding.edtDonGia2105.text
+            .toString().trim().toLongOrNull()
+
+        binding.edtTen2105.error = null
+        binding.edtSoLuong2105.error = null
+        binding.edtDonGia2105.error = null
+
+        var hopLe = true
+
+        if (ten.isEmpty()) {
+            binding.edtTen2105.error = "Không được bỏ trống tên"
+            hopLe = false
+        }
+
+        if (soLuong == null || soLuong !in 1..100) {
+            binding.edtSoLuong2105.error =
+                "Số lượng phải từ 1 đến 100"
+            hopLe = false
+        }
+
+        if (donGia == null || donGia !in 1000L..10000000L) {
+            binding.edtDonGia2105.error =
+                "Đơn giá phải từ 1.000 đến 10.000.000"
+            hopLe = false
+        }
+
+        if (!hopLe) {
+            binding.tvKetQua2105.text = ""
+        }
+
+        return hopLe
     }
 
 }
