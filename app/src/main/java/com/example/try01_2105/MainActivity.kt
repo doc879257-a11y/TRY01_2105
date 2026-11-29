@@ -9,7 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.try01_2105.databinding.ActivityMainBinding
 import androidx.core.widget.doAfterTextChanged
-
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val danhSach = mutableListOf<Order2105>()
@@ -176,6 +176,7 @@ class MainActivity : AppCompatActivity() {
         Thanh toán: ${order.thanhToan} đ
     """.trimIndent()
     }
+
     private fun showList2105() {
 
         val noiDung = StringBuilder()
@@ -188,29 +189,67 @@ class MainActivity : AppCompatActivity() {
 
             noiDung.append("Số lượng: ${order.soLuong}\n")
 
+            noiDung.append("Voucher: ${order.maVoucher.ifEmpty { "Không có" }}\n")
+
             noiDung.append("Thanh toán: ${order.thanhToan} đ\n")
 
             noiDung.append("--------------------\n")
         }
 
         binding.tvDanhSach2105.text = noiDung.toString()
+
+        val tongTien = danhSach.sumOf { it.thanhToan }
+
+        binding.tvTong2105.text = "Tổng tiền: $tongTien đ"
     }
+
+
     private fun save2105() {
 
         val order = createOrder2105() ?: return
 
-        danhSach.add(order)
-
         showResult2105(order)
 
-        showList2105()
+        val noiDung = """
+        Sản phẩm: ${order.tenSanPham}
+        Số lượng: ${order.soLuong}
+        Voucher: ${order.maVoucher.ifEmpty { "Không có" }}
+        Thanh toán: ${order.thanhToan} đ
 
-        Toast.makeText(
-            this,
-            "Lưu đơn hàng thành công",
-            Toast.LENGTH_SHORT
-        ).show()
+        Bạn có muốn lưu đơn hàng này không?
+    """.trimIndent()
+
+        MaterialAlertDialogBuilder(this)
+
+            .setTitle("Xác nhận đơn hàng")
+
+            .setMessage(noiDung)
+
+            .setPositiveButton("Xác nhận") { dialog, _ ->
+
+                danhSach.add(order)
+
+                showList2105()
+
+                Toast.makeText(
+                    this,
+                    "Lưu đơn hàng thành công",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                dialog.dismiss()
+            }
+
+            .setNegativeButton("Hủy bỏ") { dialog, _ ->
+
+                dialog.dismiss()
+            }
+
+            .setCancelable(false)
+
+            .show()
     }
+
     private fun clear2105() {
 
         binding.edtTen2105.text.clear()

@@ -129,7 +129,16 @@
             android:padding="12dp"
             android:text="Chưa có đơn hàng"
             android:textSize="16sp"/>
-
+        <TextView
+            android:id="@+id/tvTong2105"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:text="Tổng tiền: 0 đ"
+            android:textColor="#1565C0"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
     </LinearLayout>
 
 </ScrollView>
