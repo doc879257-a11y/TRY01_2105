@@ -1,4 +1,3 @@
-
 package com.example.try01_2105
 
 data class Order2105(
@@ -8,5 +7,7 @@ data class Order2105(
     val laThanhVien: Boolean,
     val thanhTien: Long,
     val giamGia: Long,
-    val thanhToan: Long
+    val thanhToan: Long,
+    val maVoucher: String = "",
+    val giamVoucher: Long = 0L
 )

@@ -54,6 +54,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Khách hàng thành viên"/>
+        <EditText
+            android:id="@+id/edtVoucher2105"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nhập mã Voucher"
+            android:inputType="textCapCharacters"/>
+
+        <Button
+            android:id="@+id/btnVoucher2105"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Áp dụng Voucher"/>
+
+        <TextView
+            android:id="@+id/tvVoucher2105"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="Chưa áp dụng Voucher"/>
 
         <LinearLayout
             android:layout_width="match_parent"

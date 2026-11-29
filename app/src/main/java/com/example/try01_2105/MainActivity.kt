@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.try01_2105.databinding.ActivityMainBinding
+import androidx.core.widget.doAfterTextChanged
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -27,6 +28,28 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnXoa2105.setOnClickListener {
             clear2105()
+        }
+        binding.btnVoucher2105.setOnClickListener {
+            calculate2105()
+        }
+        binding.edtTen2105.doAfterTextChanged {
+            resetResult2105()
+        }
+
+        binding.edtSoLuong2105.doAfterTextChanged {
+            resetResult2105()
+        }
+
+        binding.edtDonGia2105.doAfterTextChanged {
+            resetResult2105()
+        }
+
+        binding.edtVoucher2105.doAfterTextChanged {
+            resetResult2105()
+        }
+
+        binding.chkThanhVien2105.setOnCheckedChangeListener { _, _ ->
+            resetResult2105()
         }
     }
 
@@ -77,9 +100,16 @@ class MainActivity : AppCompatActivity() {
         showResult2105(order)
     }
 
+
     private fun createOrder2105(): Order2105? {
 
+        binding.edtVoucher2105.error = null
+
         if (!validate2105()) {
+
+            binding.tvVoucher2105.text =
+                "Chưa áp dụng Voucher"
+
             return null
         }
 
@@ -101,18 +131,38 @@ class MainActivity : AppCompatActivity() {
             0L
         }
 
-        val thanhToan = thanhTien - giamGia
+        val tienSauGiam = thanhTien - giamGia
+
+        val maVoucher = binding.edtVoucher2105.text
+            .toString().trim().uppercase()
+
+        val giamVoucher = voucher2105(
+            maVoucher,
+            tienSauGiam
+        )
+
+        if (giamVoucher == null) {
+
+            binding.tvKetQua2105.text = ""
+
+            return null
+        }
+
+        val thanhToan = tienSauGiam - giamVoucher
 
         return Order2105(
-            ten,
-            soLuong,
-            donGia,
-            laThanhVien,
-            thanhTien,
-            giamGia,
-            thanhToan
+            tenSanPham = ten,
+            soLuong = soLuong,
+            donGia = donGia,
+            laThanhVien = laThanhVien,
+            thanhTien = thanhTien,
+            giamGia = giamGia,
+            thanhToan = thanhToan,
+            maVoucher = maVoucher,
+            giamVoucher = giamVoucher
         )
     }
+
     private fun showResult2105(order: Order2105) {
 
         binding.tvKetQua2105.text = """
@@ -120,7 +170,9 @@ class MainActivity : AppCompatActivity() {
         Số lượng: ${order.soLuong}
         Đơn giá: ${order.donGia} đ
         Thành tiền: ${order.thanhTien} đ
-        Giảm giá: ${order.giamGia} đ
+        Giảm thành viên: ${order.giamGia} đ
+        Voucher: ${order.maVoucher.ifEmpty { "Không có" }}
+        Giảm Voucher: ${order.giamVoucher} đ
         Thanh toán: ${order.thanhToan} đ
     """.trimIndent()
     }
@@ -178,5 +230,86 @@ class MainActivity : AppCompatActivity() {
         binding.tvKetQua2105.text = ""
 
         binding.edtTen2105.requestFocus()
+        binding.edtVoucher2105.text.clear()
+
+        binding.edtVoucher2105.error = null
+
+        binding.tvVoucher2105.text = "Chưa áp dụng Voucher"
     }
+
+    private fun voucher2105(
+        ma: String,
+        tienSauGiam: Long
+    ): Long? {
+
+        binding.edtVoucher2105.error = null
+
+        return when (ma) {
+
+            "" -> {
+                binding.tvVoucher2105.text = "Không sử dụng Voucher"
+                0L
+            }
+
+            "SALE20" -> {
+
+                if (tienSauGiam >= 200000L) {
+
+                    binding.tvVoucher2105.text =
+                        "Áp dụng SALE20 thành công"
+
+                    20000L
+
+                } else {
+
+                    binding.edtVoucher2105.error =
+                        "Đơn hàng chưa đủ 200.000 đ"
+
+                    binding.tvVoucher2105.text =
+                        "Voucher không đủ điều kiện"
+
+                    null
+                }
+            }
+
+            "SALE50" -> {
+
+                if (tienSauGiam >= 500000L) {
+
+                    binding.tvVoucher2105.text =
+                        "Áp dụng SALE50 thành công"
+
+                    50000L
+
+                } else {
+
+                    binding.edtVoucher2105.error =
+                        "Đơn hàng chưa đủ 500.000 đ"
+
+                    binding.tvVoucher2105.text =
+                        "Voucher không đủ điều kiện"
+
+                    null
+                }
+            }
+
+            else -> {
+
+                binding.edtVoucher2105.error = "Mã Voucher không hợp lệ"
+
+                binding.tvVoucher2105.text = "Áp dụng Voucher thất bại"
+
+                null
+            }
+        }
+    }
+    private fun resetResult2105() {
+
+        binding.tvKetQua2105.text = ""
+
+        binding.tvVoucher2105.text = "Chưa áp dụng Voucher"
+
+        binding.edtVoucher2105.error = null
+    }
+
 }
